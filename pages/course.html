@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Study Planner | Course</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body data-page="course">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge" aria-hidden="true"></span>
+        <span>Study Planner</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="./planner.html" data-auth="required">Planner</a>
+        <a href="./profile.html" data-auth="required">Profile</a>
+        <a href="./about.html">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn small ghost" id="themeToggle" type="button" aria-label="Toggle dark mode">🌙</button>
+        <a class="btn small" href="./login.html" data-auth="guest">Login</a>
+        <button class="btn small" type="button" id="logoutBtn" data-auth="required">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="margin-top: 18px;">
+    <section class="hero" aria-labelledby="courseTitle">
+      <h1 id="courseTitle">Course</h1>
+      <p id="courseSubtitle">Manage tasks, notes, deadlines and progress for this course.</p>
+
+      <div class="kpis" style="margin-top: 12px;">
+        <div class="kpi">
+          <div class="label">Course completion</div>
+          <div class="value" id="courseCompletion">0%</div>
+          <div class="progress" style="margin-top: 10px;">
+            <div id="courseProgressFill"></div>
+          </div>
+        </div>
+        <div class="kpi">
+          <div class="label">Tasks</div>
+          <div class="value" id="courseTasks">0</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Overdue</div>
+          <div class="value" id="courseOverdue">0</div>
+        </div>
+      </div>
+
+      <div class="hero-actions" style="margin-top: 14px;">
+        <a class="btn" href="./planner.html">← Back to Planner</a>
+      </div>
+    </section>
+
+    <section class="grid two" style="margin-top: 16px;">
+      <section class="card pad" aria-labelledby="tasksTitle">
+        <div style="display:flex; align-items:flex-start; justify-content:space-between; gap: 12px; flex-wrap: wrap;">
+          <div>
+            <h2 id="tasksTitle" style="margin:0;">Tasks</h2>
+            <div class="chip" id="courseGoalChip" style="margin-top: 10px;">Weekly goal: —</div>
+          </div>
+          <div style="display:flex; gap: 10px; flex-wrap: wrap;">
+            <div class="field" style="min-width: 220px;">
+              <label for="taskSearch">Search</label>
+              <input class="input" id="taskSearch" type="search" placeholder="Search tasks..." />
+            </div>
+            <div class="field" style="min-width: 180px;">
+              <label for="taskFilter">Filter</label>
+              <select class="select" id="taskFilter">
+                <option value="all">All</option>
+                <option value="pending">Pending</option>
+                <option value="completed">Completed</option>
+                <option value="overdue">Overdue</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <form id="taskForm" style="margin-top: 12px; display:flex; gap: 10px; flex-wrap: wrap; align-items: end;">
+          <div class="field" style="flex: 1 1 320px;">
+            <label for="taskTitle">Task</label>
+            <input class="input" id="taskTitle" type="text" placeholder="e.g., Finish assignment 2" required />
+          </div>
+          <div class="field" style="flex: 0 1 190px;">
+            <label for="taskDeadline">Deadline</label>
+            <input class="input" id="taskDeadline" type="date" />
+          </div>
+          <div class="field" style="flex: 0 1 170px;">
+            <label for="taskPriority">Priority</label>
+            <select class="select" id="taskPriority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+          <button class="btn primary" type="submit">Add</button>
+        </form>
+
+        <ul class="list" id="taskList" style="margin-top: 12px;"></ul>
+      </section>
+
+      <aside class="grid" style="gap: 16px;">
+        <section class="card pad" aria-labelledby="notesTitle">
+          <h2 id="notesTitle" style="margin:0 0 10px;">Notes</h2>
+          <form id="noteForm" class="grid" style="gap: 12px;">
+            <div class="field">
+              <label for="noteTitle">Title</label>
+              <input class="input" id="noteTitle" type="text" placeholder="e.g., Lecture 3 summary" required />
+            </div>
+            <div class="field">
+              <label for="noteBody">Note</label>
+              <input class="input" id="noteBody" type="text" placeholder="Short note..." required />
+            </div>
+            <div class="field">
+              <label for="noteDeadline">Deadline (optional)</label>
+              <input class="input" id="noteDeadline" type="date" />
+            </div>
+            <div class="field">
+              <label for="noteFiles">Attach files (PDF/DOC)</label>
+              <input class="input" id="noteFiles" type="file" multiple accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+            </div>
+            <button class="btn" type="submit">Add note</button>
+          </form>
+          <ul class="list" id="noteList" style="margin-top: 12px;"></ul>
+        </section>
+
+        <section class="card pad" aria-labelledby="chartsTitle">
+          <h2 id="chartsTitle" style="margin:0 0 10px;">Progress charts</h2>
+          <div class="chip">Last 7 days completion</div>
+          <div style="margin-top: 10px;">
+            <canvas id="dailyChart" height="150"></canvas>
+          </div>
+          <div class="chip" style="margin-top: 12px;">Overall</div>
+          <div style="margin-top: 10px;">
+            <canvas id="donutChart" height="150"></canvas>
+          </div>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> Study Planner</div>
+      <div>Course details • Notes • Deadlines • Charts</div>
+    </div>
+  </footer>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-relevant="additions"></div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>
+

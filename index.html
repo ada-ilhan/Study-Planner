@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Study Planner | Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="./index.html">
+                <span class="brand-badge" aria-hidden="true"></span>
+                <span>Study Planner</span>
+            </a>
+
+            <nav class="nav" aria-label="Primary">
+                <a href="./index.html" aria-current="page">Home</a>
+                <a href="./pages/planner.html" data-auth="required">Planner</a>
+                <a href="./pages/profile.html" data-auth="required">Profile</a>
+                <a href="./pages/about.html">About</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="btn small ghost" id="themeToggle" type="button" aria-label="Toggle dark mode">
+                    🌙
+                </button>
+                <a class="btn small" href="./pages/login.html" data-auth="guest">Login</a>
+                <button class="btn small" type="button" id="logoutBtn" data-auth="required">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero" aria-labelledby="hero-title">
+            <h1 id="hero-title">Plan your study. Track your progress.</h1>
+            <p>
+                This website helps students plan their daily and weekly study tasks, organize courses, and track progress over time.
+                It’s designed for university students and anyone preparing for exams.
+            </p>
+            <div class="hero-actions">
+                <a class="btn primary" href="./pages/login.html" data-auth="guest">Get started (Login)</a>
+                <a class="btn" href="./pages/planner.html" data-auth="required">Go to Planner</a>
+                <a class="btn" href="./pages/about.html">About this project</a>
+            </div>
+        </section>
+
+        <section class="grid two" style="margin-top: 16px;">
+            <div class="card pad">
+                <h2 style="margin:0 0 8px;">Don’t miss a deadline</h2>
+                <p style="margin:0 0 12px; color: var(--muted);">
+                    Add deadlines and priorities, then use reminders and calendar view to stay on track.
+                    Overdue tasks automatically turn red, so nothing slips through.
+                </p>
+                <div class="kpis" style="grid-template-columns: 1fr 1fr; margin-top: 12px;">
+                    <div class="kpi">
+                        <div class="label">Reminder</div>
+                        <div class="value">Never miss an assignment</div>
+                    </div>
+                    <div class="kpi">
+                        <div class="label">Calendar</div>
+                        <div class="value">See due dates visually</div>
+                    </div>
+                </div>
+                <div style="margin-top: 12px;">
+                    <div class="chip">Tip: Set task priority (High/Medium/Low).</div>
+                </div>
+            </div>
+
+            <aside class="card pad">
+                <h2 style="margin:0 0 10px;">Quick stats</h2>
+                <div class="kpis">
+                    <div class="kpi">
+                        <div class="label">Courses</div>
+                        <div class="value" id="homeCourses">0</div>
+                    </div>
+                    <div class="kpi">
+                        <div class="label">Tasks</div>
+                        <div class="value" id="homeTasks">0</div>
+                    </div>
+                    <div class="kpi">
+                        <div class="label">Completion</div>
+                        <div class="value" id="homeCompletion">0%</div>
+                    </div>
+                </div>
+                <div style="margin-top: 12px;">
+                    <div class="chip">Tip: Use the Planner page to manage everything.</div>
+                </div>
+                <div style="margin-top: 12px;">
+                    <div class="chip" id="quoteBox">“Stay focused.”</div>
+                </div>
+                <div style="margin-top: 12px;">
+                    <div class="chip" id="reminderChip">Upcoming deadlines</div>
+                </div>
+                <ul class="list" id="homeReminderList" style="margin-top: 12px;"></ul>
+            </aside>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>© <span id="year"></span> Study Planner</div>
+            <div>Built with HTML + CSS + JavaScript + LocalStorage</div>
+        </div>
+    </footer>
+
+    <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-relevant="additions"></div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Study Planner | About</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body data-page="about">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge" aria-hidden="true"></span>
+        <span>Study Planner</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="./planner.html" data-auth="required">Planner</a>
+        <a href="./profile.html" data-auth="required">Profile</a>
+        <a href="./about.html" aria-current="page">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn small ghost" id="themeToggle" type="button" aria-label="Toggle dark mode">🌙</button>
+        <a class="btn small" href="./login.html" data-auth="guest">Login</a>
+        <button class="btn small" type="button" id="logoutBtn" data-auth="required">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="margin-top: 18px;">
+    <section class="hero" aria-labelledby="about-title">
+      <h1 id="about-title">About this project</h1>
+      <p>
+        Study Planner is a small web project that demonstrates semantic HTML structure, responsive CSS design,
+        and JavaScript-driven interactivity with data saved using LocalStorage.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="./planner.html" data-auth="required">Open Planner</a>
+        <a class="btn" href="./login.html" data-auth="guest">Login / Register</a>
+      </div>
+    </section>
+
+    <section class="grid two" style="margin-top: 16px;">
+      <section class="card pad">
+        <h2 style="margin:0 0 10px;">Aim & target users</h2>
+        <p style="margin:0; color: var(--muted);">
+          The aim is to help students manage their study workflow: create courses, add tasks,
+          mark tasks as completed, and visually track progress.
+          Target users are university students and anyone preparing for exams.
+        </p>
+      </section>
+
+      <section class="card pad">
+        <h2 style="margin:0 0 10px;">Features</h2>
+        <ul style="margin:0; padding-left: 18px; color: var(--muted); display:grid; gap: 6px;">
+          <li>Courses: add, delete, open</li>
+          <li>Tasks: add/complete/delete + <strong>deadline</strong> + <strong>priority</strong></li>
+          <li>Overdue tasks automatically highlighted (red)</li>
+          <li>Progress bars + charts (daily/weekly completion with Chart.js)</li>
+          <li>Filters + search (All/Pending/Completed/Overdue)</li>
+          <li>Calendar view (monthly) to see upcoming deadlines</li>
+          <li>Course notes + optional deadlines + file attachments (PDF/DOC)</li>
+          <li>Reminders: upcoming deadlines preview + browser notification permission</li>
+          <li>Export options: PDF / Excel (CSV) / Word (DOC)</li>
+          <li>Dark/Light mode toggle (saved) + clean UX + toasts</li>
+        </ul>
+      </section>
+    </section>
+
+    <section class="card pad" style="margin-top: 16px;">
+      <h2 style="margin:0 0 10px;">Data handling</h2>
+      <p style="margin:0; color: var(--muted);">
+        This project uses <strong>LocalStorage</strong> to keep your account, courses, and tasks on the same device.
+        Refreshing the page does not delete your data.
+      </p>
+    </section>
+
+    <section class="card pad" style="margin-top: 16px;">
+      <h2 style="margin:0 0 10px;">How it can be improved (future ideas)</h2>
+      <ul style="margin:0; padding-left: 18px; color: var(--muted); display:grid; gap: 6px;">
+        <li>Real authentication + cloud sync (database)</li>
+        <li>Calendar drag & drop + recurring tasks</li>
+        <li>Study timer (Pomodoro) and streak system</li>
+        <li>More analytics: per-course weekly trend + goal tracking</li>
+        <li>Share/export per course, not just full planner</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> Study Planner</div>
+      <div>Semantic HTML • Responsive CSS • JS + LocalStorage</div>
+    </div>
+  </footer>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-relevant="additions"></div>
+  <script src="../script.js"></script>
+</body>
+</html>
+
